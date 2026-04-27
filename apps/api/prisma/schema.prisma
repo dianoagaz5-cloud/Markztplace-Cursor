@@ -1,0 +1,48 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  CLIENT
+  SELLER
+  ADMIN
+}
+
+enum CatalogType {
+  PRODUCT
+  SERVICE
+  EBOOK
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  role      Role
+  createdAt DateTime @default(now())
+}
+
+model SellerProfile {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  storeName String
+  city      String
+  phone     String
+  verified  Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model CatalogItem {
+  id          Int         @id @default(autoincrement())
+  sellerId    Int
+  type        CatalogType
+  title       String
+  description String
+  priceFcfa   Int
+  approved    Boolean     @default(false)
+  createdAt   DateTime    @default(now())
+}

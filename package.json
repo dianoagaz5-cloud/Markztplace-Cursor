@@ -1,0 +1,18 @@
+{
+  "name": "marketplace",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Marketplace Benin monorepo",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:web": "npm --workspace apps/web run dev",
+    "dev:admin": "npm --workspace apps/admin run dev",
+    "dev:api": "npm --workspace apps/api run start:dev",
+    "build": "npm run build -ws",
+    "lint": "npm run lint -ws",
+    "test": "npm run test -ws"
+  }
+}
